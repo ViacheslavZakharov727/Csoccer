@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Csoccer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Csoccer</h1>
+    <div id="scoreboard">
+      <span id="blueScore">Blue 0</span>
+      <span> : </span>
+      <span id="orangeScore">Orange 0</span>
+    </div>
+    <div id="statusText">Customize your car, choose mode and press Start Match</div>
+  </header>
+
+  <main>
+    <section id="customizationPanel">
+      <h2>Car Customization</h2>
+
+      <div class="customization-group">
+        <h3>Body Color</h3>
+        <label>
+          <input type="radio" name="carColor" value="#2196f3" checked />
+          <span class="color-swatch" style="background:#2196f3;"></span>
+        </label>
+        <label>
+          <input type="radio" name="carColor" value="#e91e63" />
+          <span class="color-swatch" style="background:#e91e63;"></span>
+        </label>
+        <label>
+          <input type="radio" name="carColor" value="#4caf50" />
+          <span class="color-swatch" style="background:#4caf50;"></span>
+        </label>
+        <label>
+          <input type="radio" name="carColor" value="#ff9800" />
+          <span class="color-swatch" style="background:#ff9800;"></span>
+        </label>
+        <label>
+          <input type="radio" name="carColor" value="#ffffff" />
+          <span class="color-swatch" style="background:#ffffff; border-color:#000;"></span>
+        </label>
+        <label>
+          <input type="radio" name="carColor" value="#9c27b0" />
+          <span class="color-swatch" style="background:#9c27b0;"></span>
+        </label>
+      </div>
+
+      <div class="customization-group">
+        <h3>Body Type</h3>
+        <label>
+          <input type="radio" name="bodyType" value="standard" checked />
+          Standard
+        </label><br/>
+        <label>
+          <input type="radio" name="bodyType" value="slim" />
+          Slim
+        </label><br/>
+        <label>
+          <input type="radio" name="bodyType" value="wide" />
+          Wide
+        </label>
+      </div>
+
+      <div class="customization-group">
+        <h3>Decal</h3>
+        <label>
+          <input type="radio" name="carDecal" value="none" checked />
+          None
+        </label><br/>
+        <label>
+          <input type="radio" name="carDecal" value="stripe" />
+          Stripe
+        </label><br/>
+        <label>
+          <input type="radio" name="carDecal" value="double" />
+          Double Stripe
+        </label><br/>
+        <label>
+          <input type="radio" name="carDecal" value="circle" />
+          Circle
+        </label><br/>
+        <label>
+          <input type="radio" name="carDecal" value="star" />
+          Star
+        </label>
+      </div>
+
+      <div class="customization-group">
+        <h3>Difficulty</h3>
+        <label>
+          <input type="radio" name="difficulty" value="easy" />
+          Easy
+        </label><br/>
+        <label>
+          <input type="radio" name="difficulty" value="medium" checked />
+          Medium
+        </label><br/>
+        <label>
+          <input type="radio" name="difficulty" value="hard" />
+          Hard
+        </label><br/>
+        <label>
+          <input type="radio" name="difficulty" value="impossible" />
+          Impossible
+        </label>
+      </div>
+
+      <div class="customization-group">
+        <h3>Match Size</h3>
+        <label>
+          <input type="radio" name="matchSize" value="1v1" checked />
+          1 vs 1 (only mode)
+        </label>
+      </div>
+
+      <div class="customization-group">
+        <h3>Game Type</h3>
+        <label>
+          <input type="radio" name="gameType" value="bots" checked />
+          Vs Bots
+        </label><br/>
+        <label>
+          <input type="radio" name="gameType" value="friend" />
+          Vs Friend (1v1)
+        </label>
+      </div>
+
+      <button id="startButton">Start Match</button>
+
+      <div class="hint">
+        <p>Controls: WASD (P1) / Arrows (P2).</p>
+        <p>Apples = speed, Stars = push, Peach = mega bounce, Gun = curveball auto shot.</p>
+        <p>Hold TAB to show player rankings (desktop).</p>
+      </div>
+    </section>
+
+
+    <section id="gameContainer">
+      <canvas id="gameCanvas" width="800" height="450"></canvas>
+    </section>
+
+    <section id="spawnControls">
+      <h3>Spawn Power-Ups (debug)</h3>
+      <button id="spawnAppleBtn">Spawn Apple</button>
+      <button id="spawnPeachBtn">Spawn Peach</button>
+      <button id="spawnStarBtn">Spawn Star</button>
+      <button id="spawnGunBtn">Spawn Gun</button>
+    </section>
+  </main>
+
+  <footer>
+    <small>Desktop: keyboard. Mobile: on-screen controls.</small>
+  </footer>
+
+  <!-- Mobile controls overlay -->
+  <div id="mobileControls">
+    <div class="controls controls-p1">
+      <div class="row">
+        <button class="touch-btn" data-code="KeyW">▲</button>
+      </div>
+      <div class="row">
+        <button class="touch-btn" data-code="KeyA">◀</button>
+        <button class="touch-btn" data-code="KeyS">▼</button>
+        <button class="touch-btn" data-code="KeyD">▶</button>
+      </div>
+    </div>
+    <div class="controls controls-p2">
+      <div class="row">
+        <button class="touch-btn" data-code="ArrowUp">▲</button>
+      </div>
+      <div class="row">
+        <button class="touch-btn" data-code="ArrowLeft">◀</button>
+        <button class="touch-btn" data-code="ArrowDown">▼</button>
+        <button class="touch-btn" data-code="ArrowRight">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
